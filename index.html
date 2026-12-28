@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Калькулятор стоимости генераций</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#20261f;background:#f5f5ef}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:1320px;margin:auto;padding:48px 28px 72px}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#66735e;font-weight:700}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;font-size:clamp(34px,5vw,62px);line-height:1.03;margin:16px 0}p{line-height:1.55;color:#687064}header p{max-width:720px;font-size:16px}.panel{background:#fff;border:1px solid #e2e6dc;border-radius:16px;padding:22px;margin-top:25px}.toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap}.field{display:grid;gap:7px;font-size:12px;font-weight:700;color:#697265}.field select,.field input{border:1px solid #d8ded3;background:#fafbf8;border-radius:8px;padding:11px;font:inherit;font-size:14px;color:#20261f;min-width:150px}button{border:1px solid #d8ded3;background:white;border-radius:8px;padding:11px 15px;cursor:pointer;color:#344333;font-weight:600}button:hover{background:#eff4eb}.hint{font-size:13px;margin:14px 0 0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:830px;text-align:right;font-size:14px}th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#899084;padding:14px 12px;border-bottom:1px solid #e7ebe3}td{padding:15px 12px;border-bottom:1px solid #edf0e9}th:first-child,td:first-child{text-align:left}td:first-child strong{display:block;font-size:14px}small{color:#899084;font-size:12px}.qty{width:78px;padding:9px;border:1px solid #dce2d7;border-radius:8px;font:inherit;text-align:right}.best{color:#39723b;font-weight:700}.na{color:#a6aca2}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}.card{background:#fff;border:1px solid #e2e6dc;border-radius:14px;padding:18px}.card.mix{background:#e7f0df;border-color:#d8e7d0}.card span{font-size:12px;color:#687364}.card strong{display:block;font-size:24px;letter-spacing:-.04em;margin:12px 0 5px}.card small{line-height:1.4;display:block}footer{font-size:12px;color:#858c80;line-height:1.7;margin-top:32px}a{color:#526d4d}footer a{margin-right:14px}@media(max-width:850px){.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){main{padding:32px 16px}.panel{padding:15px}.summary{grid-template-columns:1fr 1fr}.card strong{font-size:20px}.toolbar .field{flex:1}.field select,.field input{min-width:0;width:100%}}
+body{font-variant-numeric:tabular-nums}header p{max-width:860px}th,small,footer{color:#646e60}.na{color:#838a80}.best{color:#21652c}td a{color:inherit;text-decoration:underline;text-decoration-color:#c1cabd;text-underline-offset:4px}.chosen{background:#f6f9f3}.chosen .qty{border-color:#b3c7a8;font-weight:650}.card strong{overflow-wrap:anywhere}.card span{font-weight:600}.notes{padding:20px 0;display:grid;gap:8px;font-size:13px}.notes p{margin:0;max-width:1000px}footer{margin-top:0;border-top:1px solid #d6dad0;padding-top:18px}footer a{display:inline-block;white-space:nowrap}footer div{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 8px}#warning{color:#9e3825}.field select{max-width:100%}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #476650;outline-offset:2px}
+@media(max-width:910px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.card.mix{grid-column:span 2}.tablewrap{padding:10px 12px}table{min-width:0}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;border-bottom:1px solid #d6dad0;padding:10px 4px;gap:2px}td{display:block;border-bottom:0;font-size:13px;padding:6px 2px;overflow-wrap:anywhere;text-align:left}td:first-child{grid-column:span 3}td:nth-child(2){text-align:right}td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:#687364;font-weight:400;margin-bottom:3px}.qty{max-width:100%}.toolbar .field{flex:1 0 100%;min-width:0}.field select,.field input{width:100%;min-width:0}.card{padding:14px}.card strong{margin-top:6px}.summary{gap:8px}header p{font-size:14px}}
+@media(max-width:420px){td[data-label]{font-size:12px}main{padding-left:11px;padding-right:11px}.tablewrap{padding:10px 6px}.panel .field select{font-size:13px}button{padding:10px}.toolbar{gap:10px}}
+</style></head><body><main><header><div class="eyebrow">Учебный пример</div><h1>Стоимость фото и видео</h1><p>Задайте число изображений и роликов в таблице. Тарифы, модели и объёмы в примере условные.</p></header><section class="panel"><div class="toolbar"><label class="field">Стоимость кредитного пакета<select id="plan"><option value="monthly">Помесячно · $24 / 12 000 кредитов</option><option value="annual">За год · $180 / 120 000 кредитов</option><option value="custom">Своя стоимость</option></select></label><label class="field custom" hidden>Цена, $<input id="price" type="number" min="0" step="any" value="24"></label><label class="field custom" hidden>Кредиты<input id="credits" type="number" min="1" step="any" value="12000"></label><button id="examples">Вернуть пример</button><button id="zero">Обнулить</button></div><p id="warning" class="hint" hidden>Введите неотрицательную цену и положительное количество кредитов для расчёта кредитного тарифа.</p><p class="hint">Цена одного кредита рассчитана исходя из полного использования пакета. Итог показывает стоимость использованных кредитов.</p></section><div class="summary" id="summary"></div><p class="hint">«Минимум по моделям» учитывает самую низкую доступную цену в каждой строке. Для этого может понадобиться несколько сервисов.</p><section class="panel tablewrap"><table><thead><tr><th>Модель и параметры</th><th>Генераций</th><th>Кредиты / шт.</th><th>Сервис A / шт.</th><th>Сервис B / шт.</th><th>Сервис C / шт.</th></tr></thead><tbody id="rows"></tbody></table><p class="hint">Зелёным отмечена минимальная известная цена за генерацию. Прочерк означает, что в примере для этой строки нет цены. Если выбрана такая строка, итог для этого сервиса скрыт.</p></section><footer><div>Расчёт в долларах США по вымышленным тарифам. Налоги, комиссии и качество результата в сравнении не учитываются.</div></footer></main><script>
+const data=[
+  {
+    "name": "Фото Базовое",
+    "spec": "1K",
+    "credits": 12,
+    "directA": 0.032,
+    "directB": 0.021,
+    "directC": 0.028,
+    "qty": 8
+  },
+  {
+    "name": "Фото Детальное",
+    "spec": "2K",
+    "credits": 25,
+    "directA": 0.052,
+    "directB": 0.07,
+    "directC": 0.043,
+    "qty": 3
+  },
+  {
+    "name": "Видео Быстрое",
+    "spec": "720p · 5 с",
+    "credits": 164,
+    "directA": 0.27,
+    "directB": null,
+    "directC": 0.31,
+    "qty": 2
+  },
+  {
+    "name": "Видео Чёткое",
+    "spec": "1080p · 5 с",
+    "credits": 290,
+    "directA": 0.66,
+    "directB": 0.54,
+    "directC": 0.72,
+    "qty": 1
+  },
+  {
+    "name": "Фото Базовое",
+    "spec": "2K",
+    "credits": 17,
+    "directA": 0.038,
+    "directB": 0.042,
+    "directC": 0.034,
+    "qty": 0
+  },
+  {
+    "name": "Фото Детальное",
+    "spec": "4K",
+    "credits": 47,
+    "directA": 0.105,
+    "directB": 0.085,
+    "directC": null,
+    "qty": 0
+  },
+  {
+    "name": "Видео Чёткое",
+    "spec": "1080p · 5 с · со звуком",
+    "credits": 410,
+    "directA": 0.89,
+    "directB": 0.78,
+    "directC": null,
+    "qty": 0
+  },
+  {
+    "name": "Видео Длинное",
+    "spec": "1080p · 10 с",
+    "credits": 630,
+    "directA": null,
+    "directB": null,
+    "directC": null,
+    "qty": 0
+  }
+]; const $=s=>document.querySelector(s); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6}); let quantities=data.map(x=>x.qty||0);
+function rate(){let p=$('#plan').value;if(p==='monthly')return 24/12000;if(p==='annual')return 180/120000;let av=$('#price').value.trim(),bv=$('#credits').value.trim(),a=Number(av),b=Number(bv);return av!==''&&bv!==''&&Number.isFinite(a)&&a>=0&&Number.isFinite(b)&&b>0?a/b:null}
+function render(updateRows=true){let r=rate();document.querySelectorAll('.custom').forEach(e=>e.hidden=$('#plan').value!=='custom');$('#warning').hidden=r!==null;let totals=[0,0,0,0],missing=[false,false,false,false],mix=0,mixMissing=false;let rowsHtml=data.map((x,i)=>{let vals=[r===null?null:x.credits*r,x.directA,x.directB,x.directC],known=vals.filter(v=>v!==null&&Number.isFinite(v)),min=known.length?Math.min(...known):null,q=quantities[i]||0;vals.forEach((v,j)=>{if(q>0){if(v===null||!Number.isFinite(v))missing[j]=true;else totals[j]+=v*q}});if(q>0){if(min===null)mixMissing=true;else mix+=min*q}let cells=vals.map((v,j)=>{let value=v===null||!Number.isFinite(v)?'—':money(v);return '<td data-label="'+['Кредитный пакет','Сервис A','Сервис B','Сервис C'][j]+'" class="'+(v===null?'na':v===min?'best':'')+'">'+value+'</td>'}).join('');return '<tr class="'+(q?'chosen':'')+'"><td><strong>'+esc(x.name)+'</strong><small>'+esc(x.spec)+' · '+esc(x.credits)+' кредитов</small></td><td><input class="qty" aria-label="Количество для '+esc(x.name+" "+x.spec)+'" type="number" min="0" step="1" data-i="'+i+'" value="'+q+'"></td>'+cells+'</tr>'}).join('');if(updateRows)$('#rows').innerHTML=rowsHtml;let labels=['Кредитный пакет','Сервис A','Сервис B','Сервис C','Минимум по моделям'];let base=missing[0]?null:totals[0];let creditsUsed=data.reduce((sum,x,i)=>sum+x.credits*(quantities[i]||0),0);$('#summary').innerHTML=labels.map((name,i)=>{let unknown=i===4?mixMissing:missing[i],val=i===4?mix:totals[i];let sub=unknown?'Нет цены для выбранной строки':i===0?creditsUsed.toLocaleString('ru-RU')+' кредитов':base===null?'Сравнение недоступно':Math.abs(base-val)<1e-9?'Как по кредитам':(val<=base?'Экономия ':'Дороже на ')+('$'+(Math.abs(Math.round((base+1e-9)*100)-Math.round((val+1e-9)*100))/100).toFixed(2))+(base>0?' · '+(Math.abs(base-val)/base*100).toFixed(1)+'%':'');return '<div class="card '+(i===4?'mix':'')+'"><span>'+name+'</span><strong>'+(unknown?'Нет итога':'$'+val.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))+'</strong><small>'+sub+'</small></div>'}).join('')}
+$('#rows').addEventListener('input',e=>{if(e.target.matches('.qty')){let v=Number(e.target.value);quantities[+e.target.dataset.i]=Number.isFinite(v)?Math.max(0,Math.floor(v)):0;e.target.closest('tr').classList.toggle('chosen',quantities[+e.target.dataset.i]>0);render(false)}});$('#rows').addEventListener('change',e=>{if(e.target.matches('.qty')) e.target.value=quantities[+e.target.dataset.i]});$('#plan').addEventListener('change',()=>render());$('#price').addEventListener('input',()=>render());$('#credits').addEventListener('input',()=>render());$('#examples').onclick=()=>{quantities=data.map(x=>x.qty||0);render()};$('#zero').onclick=()=>{quantities=data.map(()=>0);render()};render();
+</script></body></html>
